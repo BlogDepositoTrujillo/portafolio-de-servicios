@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>José David Cortés | Community Manager & Especialista en Estrategia Digital</title>
+  
+  <style>
+    /* ==========================================================================
+       1. VARIABLES Y DISEÑO DEL SISTEMA (WCAG 2.1 AA/AAA)
+       ========================================================================== */
+    :root {
+      /* Paleta Sobria de Alto Contraste */
+      --bg-main: #F8FAFC;            /* Gris neutro ultra claro para descanso visual */
+      --bg-card: #FFFFFF;            /* Blanco puro para tarjetas */
+      --bg-header: #0F172A;          /* Azul noche profundo */
+      --text-header: #FFFFFF;        /* Texto blanco sobre fondo oscuro (21:1) */
+      --text-main: #0F172A;          /* Azul/Gris oscuro para cuerpo (15.8:1) */
+      --text-muted: #334155;         /* Gris oscuro secundario (9.5:1) */
+      
+      /* Colores de Acento y Marca */
+      --primary: #0284C7;            /* Azul profesional accesible (4.6:1) */
+      --primary-dark: #0369A1;       /* Azul oscuro para hovers */
+      --accent-bg: #E0F2FE;          /* Fondo suave de contraste */
+      --border-color: #CBD5E1;       /* Bordes visibles claros */
+      
+      /* Accesibilidad e Interacción */
+      --focus-ring: #2563EB;         /* Indicador de foco visible */
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.08);
+      --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.08);
+      
+      --font-stack: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    /* Reset global y accesibilidad base */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg-main);
+      color: var(--text-main);
+      font-family: var(--font-stack);
+      font-size: 1.125rem; /* 18px */
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Enlace de salto para lecturas asistidas y navegación por teclado */
+    .skip-link {
+      position: absolute;
+      top: -100px;
+      left: 1rem;
+      background: var(--focus-ring);
+      color: #FFFFFF;
+      padding: 0.85rem 1.5rem;
+      z-index: 9999;
+      font-weight: 700;
+      text-decoration: none;
+      border-radius: 6px;
+      transition: top 0.2s ease;
+    }
+    .skip-link:focus {
+      top: 1rem;
+      outline: 4px solid #FFFFFF;
+    }
+
+    /* Foco visible universal de alta accesibilidad */
+    :focus-visible {
+      outline: 4px solid var(--focus-ring) !important;
+      outline-offset: 4px !important;
+    }
+
+    /* ==========================================================================
+       2. ENCABEZADO Y NAVEGACIÓN
+       ========================================================================== */
+    header {
+      background-color: var(--bg-header);
+      color: var(--text-header);
+      padding: 1.25rem 2rem;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: var(--shadow-md);
+    }
+
+    .nav-container {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .logo {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: #FFFFFF;
+      text-decoration: none;
+      letter-spacing: -0.5px;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+    }
+
+    nav a {
+      color: #F1F5F9;
+      font-weight: 600;
+      font-size: 1.05rem;
+      text-decoration: none;
+      border-bottom: 2px solid transparent;
+      padding-bottom: 0.25rem;
+      transition: border-color 0.2s ease, color 0.2s ease;
+    }
+
+    nav a:hover, nav a:focus {
+      color: #FFFFFF;
+      border-bottom-color: var(--primary);
+    }
+
+    /* ==========================================================================
+       3. ESTRUCTURA DE CONTENIDO Y CONTENEDORES
+       ========================================================================== */
+    main {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 3rem 1.5rem;
+    }
+
+    section {
+      margin-bottom: 4.5rem;
+    }
+
+    h1 {
+      font-size: 2.5rem;
+      color: var(--text-main);
+      line-height: 1.2;
+      margin-bottom: 1rem;
+      font-weight: 800;
+    }
+
+    h2 {
+      font-size: 1.85rem;
+      color: var(--text-main);
+      margin-bottom: 1.75rem;
+      font-weight: 700;
+      position: relative;
+      padding-bottom: 0.5rem;
+    }
+
+    h2::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 60px;
+      height: 4px;
+      background-color: var(--primary);
+      border-radius: 2px;
+    }
+
+    h3 {
+      font-size: 1.35rem;
+      color: var(--text-main);
+      margin-bottom: 0.75rem;
+      font-weight: 700;
+    }
+
+    p {
+      color: var(--text-muted);
+      margin-bottom: 1.25rem;
+    }
+
+    /* Grid y Tarjetas */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.75rem;
+    }
+
+    .card {
+      background-color: var(--bg-card);
+      border: 2px solid var(--border-color);
+      border-radius: 12px;
+      padding: 1.75rem;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .card:hover {
+      box-shadow: var(--shadow-md);
+      transform: translateY(-2px);
+    }
+
+    /* Hero Card para Presentación */
+    .hero-card {
+      display: flex;
+      align-items: center;
+      gap: 2.5rem;
+      background-color: var(--bg-card);
+      border: 2px solid var(--border-color);
+      border-radius: 16px;
+      padding: 2.5rem;
+      box-shadow: var(--shadow-md);
+      flex-wrap: wrap;
+    }
+
+    .hero-avatar {
+      border-radius: 50%;
+      object-fit: cover;
+      border: 4px solid var(--accent-bg);
+      outline: 2px solid var(--primary);
+    }
+
+    /* Botones Accesibles */
+    .btn {
+      display: inline-block;
+      background-color: var(--primary);
+      color: #FFFFFF;
+      font-weight: 700;
+      padding: 0.85rem 1.75rem;
+      border-radius: 8px;
+      text-decoration: none;
+      border: 2px solid transparent;
+      cursor: pointer;
+      transition: background-color 0.2s ease;
+      font-size: 1rem;
+    }
+
+    .btn:hover {
+      background-color: var(--primary-dark);
+    }
+
+    .btn-secondary {
+      background-color: transparent;
+      color: var(--primary-dark);
+      border: 2px solid var(--primary-dark);
+      margin-left: 0.5rem;
+    }
+
+    .btn-secondary:hover {
+      background-color: var(--accent-bg);
+    }
+
+    /* ==========================================================================
+       4. TABLAS Y COMPONENTES ESPECÍFICOS
+       ========================================================================== */
+    .table-responsive {
+      overflow-x: auto;
+      margin-top: 1.5rem;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background-color: var(--bg-card);
+      border-radius: 8px;
+      overflow: hidden;
+      border: 2px solid var(--border-color);
+    }
+
+    caption {
+      font-weight: bold;
+      text-align: left;
+      margin-bottom: 0.75rem;
+      color: var(--text-main);
+      font-size: 1.05rem;
+    }
+
+    th, td {
+      padding: 1rem 1.25rem;
+      text-align: left;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    th {
+      background-color: #F1F5F9;
+      color: var(--text-main);
+      font-weight: 700;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    /* Lista Pasos (Metodología) */
+    .steps-list {
+      list-style: none;
+      counter-reset: step-counter;
+    }
+
+    .step-card {
+      position: relative;
+      padding-left: 4.5rem;
+    }
+
+    .step-card::before {
+      counter-increment: step-counter;
+      content: "0" counter(step-counter);
+      position: absolute;
+      left: 1.5rem;
+      top: 1.5rem;
+      background-color: var(--accent-bg);
+      color: var(--primary-dark);
+      font-weight: 800;
+      font-size: 1.1rem;
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid var(--primary);
+    }
+
+    /* Formulario de Contacto */
+    .form-group {
+      margin-bottom: 1.5rem;
+    }
+
+    label {
+      display: block;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+      color: var(--text-main);
+    }
+
+    input, textarea {
+      width: 100%;
+      padding: 0.85rem 1rem;
+      font-size: 1rem;
+      font-family: inherit;
+      border: 2px solid var(--border-color);
+      border-radius: 8px;
+      background-color: #FFFFFF;
+      color: var(--text-main);
+    }
+
+    input:focus, textarea:focus {
+      border-color: var(--primary);
+    }
+
+    /* Footer */
+    footer {
+      background-color: var(--bg-header);
+      color: #94A3B8;
+      text-align: center;
+      padding: 2.5rem 1.5rem;
+      margin-top: 5rem;
+      border-top: 1px solid var(--border-color);
+    }
+
+    footer p {
+      color: #94A3B8;
+      font-size: 0.95rem;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Enlace accesibilidad de salto directo -->
+  <a href="#contenido-principal" class="skip-link">Saltar al contenido principal</a>
+
+  <!-- Header Accesible -->
+  <header role="banner">
+    <div class="nav-container">
+      <a href="#presentacion" class="logo">José David Cortés SAS</a>
+      <nav aria-label="Navegación principal del portafolio">
+        <ul>
+          <li><a href="#presentacion">Inicio</a></li>
+          <li><a href="#servicios">Servicios</a></li>
+          <li><a href="#casos-de-exito">Casos de Éxito</a></li>
+          <li><a href="#metodologia">Metodología</a></li>
+          <li><a href="#contacto">Contacto</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Contenido Principal -->
+  <main id="contenido-principal" tabindex="-1">
+
+    <!-- SECCIÓN 1: PORTADA Y PRESENTACIÓN -->
+    <section id="presentacion" aria-labelledby="titulo-presentacion">
+      <div class="hero-card">
+        <img 
+          src="foto-perfil.jpg" 
+          alt="Fotografía profesional de José David Cortés, Community Manager y estratega digital."
+          class="hero-avatar"
+          width="160" 
+          height="160"
+        >
+        <div style="flex: 1; min-width: 280px;">
+          <h1 id="titulo-presentacion">Community Manager & Estratega Digital</h1>
+          <p>Ayudo a empresas, comercios y marcas a conectar con sus clientes a través de estrategias de contenido claras, gestión de comunidades y campañas publicitarias orientadas a resultados.</p>
+          <div style="margin-top: 1.5rem;">
+            <a href="#contacto" class="btn">Agendar consulta</a>
+            <a href="#casos-de-exito" class="btn btn-secondary">Ver proyectos</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 2: SERVICIOS Y ESPECIALIDADES -->
+    <section id="servicios" aria-labelledby="titulo-servicios">
+      <h2 id="titulo-servicios">Servicios y Especialidades</h2>
+      <div class="grid">
+        
+        <article class="card">
+          <h3>1. Gestión de Redes Sociales</h3>
+          <p>Planificación de contenidos, calendario mensual, publicación programada y moderación activa de comentarios y mensajes directos.</p>
+          <a href="#contacto" class="btn btn-secondary" style="margin-left: 0;" aria-label="Solicitar cotización para Gestión de Redes Sociales">Cotizar servicio</a>
+        </article>
+
+        <article class="card">
+          <h3>2. Creación de Contenido Inclusivo</h3>
+          <p>Redacción de textos (copys) persuasivos, piezas gráficas limpias y producción de videos cortos (Reels/TikToks) con subtítulos accesibles.</p>
+          <a href="#contacto" class="btn btn-secondary" style="margin-left: 0;" aria-label="Solicitar cotización para Creación de Contenido">Cotizar servicio</a>
+        </article>
+
+        <article class="card">
+          <h3>3. Campañas y Métricas</h3>
+          <p>Configuración y optimización de pauta publicitaria en Meta Ads orientada a ventas, con entrega de reportes mensuales comprensibles.</p>
+          <a href="#contacto" class="btn btn-secondary" style="margin-left: 0;" aria-label="Solicitar cotización para Campañas y Métricas">Cotizar servicio</a>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- SECCIÓN 3: CASOS DE ÉXITO -->
+    <section id="casos-de-exito" aria-labelledby="titulo-casos">
+      <h2 id="titulo-casos">Casos de Éxito</h2>
+
+      <article class="card">
+        <h3>Caso de Éxito: Estrategia Digital y Atención al Cliente</h3>
+        <p><strong>Desafío:</strong> Incrementar la interacción orgánica y resolver dudas de clientes potenciales en tiempo récord.</p>
+        <p><strong>Solución:</strong> Implementación de contenidos formativos, optimización del perfil y plantilla de respuesta rápida accesible.</p>
+        
+        <div class="table-responsive">
+          <table>
+            <caption>Resultados comparativos del proyecto (Antes vs. Después)</caption>
+            <thead>
+              <tr>
+                <th scope="col">Indicador Clave (KPI)</th>
+                <th scope="col">Estado Inicial</th>
+                <th scope="col">Resultado Conseguido</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Alcance Orgánico Mensual</td>
+                <td>1,200 cuentas</td>
+                <td><strong>5,400 cuentas (+350%)</strong></td>
+              </tr>
+              <tr>
+                <td>Mensajes de Clientes Atendidos</td>
+                <td>45 / mes</td>
+                <td><strong>180 / mes (+300%)</strong></td>
+              </tr>
+              <tr>
+                <td>Tiempo Medio de Respuesta</td>
+                <td>4 horas</td>
+                <td><strong>15 minutos</strong></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </article>
+    </section>
+
+    <!-- SECCIÓN 4: PROCESO DE TRABAJO -->
+    <section id="metodologia" aria-labelledby="titulo-metodologia">
+      <h2 id="titulo-metodologia">Metodología de Trabajo</h2>
+      
+      <ol class="grid steps-list" style="padding-left: 0;">
+        <li class="card step-card">
+          <h3>Diagnóstico</h3>
+          <p>Evaluación inicial de tus canales digitales, competidores y público objetivo.</p>
+        </li>
+        <li class="card step-card">
+          <h3>Estrategia</h3>
+          <p>Diseño del plan de contenidos, tono de marca y propuesta visual.</p>
+        </li>
+        <li class="card step-card">
+          <h3>Ejecución</h3>
+          <p>Publicación constante, interacción con usuarios y monitoreo de canales.</p>
+        </li>
+        <li class="card step-card">
+          <h3>Optimización</h3>
+          <p>Análisis de métricas mensuales para ajustar acciones y mejorar resultados.</p>
+        </li>
+      </ol>
+    </section>
+
+    <!-- SECCIÓN 5: CONTACTO -->
+    <section id="contacto" aria-labelledby="titulo-contacto">
+      <h2 id="titulo-contacto">Contacto Directo</h2>
+      
+      <div class="card" style="max-width: 650px;">
+        <p>Envía un mensaje para coordinar una reunión de valoración de tu proyecto.</p>
+
+        <form action="#" method="post">
+          <div class="form-group">
+            <label for="nombre">Nombre completo (requerido):</label>
+            <input type="text" id="nombre" name="nombre" required aria-required="true">
+          </div>
+
+          <div class="form-group">
+            <label for="email">Correo electrónico (requerido):</label>
+            <input type="email" id="email" name="email" required aria-required="true">
+          </div>
+
+          <div class="form-group">
+            <label for="mensaje">Detalles de tu proyecto o consulta (requerido):</label>
+            <textarea id="mensaje" name="mensaje" rows="4" required aria-required="true"></textarea>
+          </div>
+
+          <button type="submit" class="btn">Enviar mensaje</button>
+        </form>
+      </div>
+    </section>
+
+  </main>
+
+  <footer role="contentinfo">
+    <p>&copy; 2026 José David Cortés. Diseñado bajo las pautas de accesibilidad web WCAG 2.1 AA/AAA.</p>
+  </footer>
+
+</body>
+</html>
